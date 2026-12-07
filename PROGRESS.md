@@ -4,6 +4,38 @@ This file serves as a memory log of the most recent modifications and active cha
 
 ---
 
+## 🌐 Shopify Storefront Network Access Declaration (Dec 7, 2026)
+* **Requirement:** Declared storefront network access (`allowed_sources` & `allowed_navigation_hosts`) ahead of the December 8, 2026 Shopify App Store compliance deadline for apps using Theme App Extensions.
+* **Configuration:**
+  * Updated Dev Dashboard app version **Network access** settings and synchronized [`shopify.app.toml`](file:///Users/beratmusayucel/Desktop/size-passport/size-passport-app/shopify.app.toml) with `[network_access]`:
+    * `allowed_sources`: `["https://exasoootadlqxphpswua.supabase.co"]` (widget data, auth, and analytics requests from the storefront).
+    * `allowed_navigation_hosts`: `["exasoootadlqxphpswua.supabase.co"]` (Supabase Google OAuth redirect from the storefront widget to avoid Shopify's exit interstitial).
+* **Maintenance Note:** If the Supabase project URL changes, or if any new storefront external API, WebSocket (`wss://`), CDN, or Google Fonts are added to `frontend/` or the theme app extension, update `[network_access]` in `shopify.app.toml` and release a new app version.
+
+---
+
+## 🔒 Shopify IP Allowlist Compliance (Nov 19, 2026)
+* **Requirement:** Enabled mandatory Shopify Dev Dashboard **IP Allowlist** enforcement ahead of the November 20, 2026 App Store deadline for public apps.
+* **Configuration:** Added Render static outbound CIDR ranges (`74.220.51.0/24`, `74.220.59.0/24`) under **Dev Dashboard → SizePassport: AI Size Finder → Settings → IP allowlist**, enabled enforcement, and saved.
+* **Verification:** Verified live Admin API functionality in production with no `403` errors. No application code changes were required (all Admin API calls originate from the Render backend at `https://size-passport.onrender.com`).
+* **Maintenance Note:** Update the allowlisted CIDR ranges in Shopify Dev Dashboard if the Render web service region is ever changed or migrated to Dedicated Outbound IPs.
+
+---
+
+## 🎉 App Published & Review Fixes (Latest Milestone)
+* **Status:** App has been approved and published on the Shopify App Store! (https://apps.shopify.com/sizepassport)
+* **Frontend Bug Fixes (Widget):**
+  * Fixed silent crashes when shopify variants did not match DB size configurations by correctly falling back to the Wizard mode.
+  * Added `type="button"` strictly to all widget buttons so it doesn't accidentally trigger the merchant's "Add to Cart" form and reload the page.
+  * Fixed theme clipping issues by isolating Tailwind styles and scoping portals using a `.size-passport-wrapper` with `display: contents` to avoid breaking Radix UI's absolute positioning logic.
+* **Backend Bug Fixes (Admin):**
+  * Fixed a bug where `PRODUCTS_UPDATE` webhooks were silently overwriting manually configured product categories back to "Top". Now respects `data_source === 'MANUAL'`.
+  * Implemented an advanced `sort_order` algorithm to properly sort `WxL` format sizes (like 29x30) by dynamically scaling them (e.g. 29030) instead of grouping them randomly.
+  * Refactored the category dropdown state to use Optimistic UI pattern, preventing UI flickering when the form is submitting.
+* **Marketing Website:** Updated all "Install" placeholder links to point to the live App Store URL.
+
+---
+
 ## 🛠️ Uncommitted Active Changes (Current Workspace)
 
 ### 1. Frontend & Widget UI Enhancements (`frontend/src/`)

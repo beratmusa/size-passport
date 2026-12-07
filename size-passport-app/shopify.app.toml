@@ -47,6 +47,14 @@ redirect_urls = [
   "https://size-passport.onrender.com/api/auth/callback"
 ]
 
+[network_access]
+allowed_navigation_hosts = [
+  "exasoootadlqxphpswua.supabase.co",
+]
+allowed_sources = [
+  "https://exasoootadlqxphpswua.supabase.co",
+]
+
 [product.metafields.app.demo_info]
 type = "single_line_text_field"
 name = "Demo Source Info"
